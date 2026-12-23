@@ -5,8 +5,9 @@
 export const en = {
   appName: 'Tupa',
   loading: 'Loading…',
-  language: { label: 'Language', en: 'English', fi: 'Finnish' },
-  theme: { toDark: 'Switch to dark mode', toLight: 'Switch to light mode' },
+  language: { label: 'Language', en: 'English', fi: 'Suomi' },
+  tabs: { label: 'Main menu', contracts: 'Contracts', add: 'Add', settings: 'Settings' },
+  theme: { label: 'Theme', light: 'Light', dark: 'Dark', toDark: 'Switch to dark mode', toLight: 'Switch to light mode' },
   nav: { signOut: 'Sign out' },
   login: {
     signUp: { title: 'Create your account', submit: 'Create account' },

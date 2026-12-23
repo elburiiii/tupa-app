@@ -11,7 +11,7 @@ npm install
 npm run dev             # then open http://localhost:5173/demo.html
 ```
 
-`demo.html` runs the first-run steps and the dashboard. Nothing you type is saved. No Docker or Supabase needed.
+`demo.html` runs the first-run steps and the dashboard. Nothing you type is saved. No Docker or Supabase needed. To try it on a phone in the same Wi-Fi, run `npm run dev -- --host` and open the Network address it prints, with `/demo.html` at the end.
 
 ## Local setup
 

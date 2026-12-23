@@ -4,8 +4,9 @@ import type { Dictionary } from './en'
 export const fi: Dictionary = {
   appName: 'Tupa',
   loading: 'Ladataan…',
-  language: { label: 'Kieli', en: 'englanti', fi: 'suomi' },
-  theme: { toDark: 'Vaihda tummaan teemaan', toLight: 'Vaihda vaaleaan teemaan' },
+  language: { label: 'Kieli', en: 'English', fi: 'Suomi' },
+  tabs: { label: 'Päävalikko', contracts: 'Sopimukset', add: 'Lisää', settings: 'Asetukset' },
+  theme: { label: 'Teema', light: 'Vaalea', dark: 'Tumma', toDark: 'Vaihda tummaan teemaan', toLight: 'Vaihda vaaleaan teemaan' },
   nav: { signOut: 'Kirjaudu ulos' },
   login: {
     signUp: { title: 'Luo tili', submit: 'Luo tili' },
@@ -132,7 +133,7 @@ export const fi: Dictionary = {
   contracts: {
     title: 'Sopimuksesi',
     empty: 'Ei vielä sopimuksia.',
-    upload: 'Lataa',
+    upload: 'Lisää tiedosto',
     addManually: 'Lisää',
     loadError: 'Sopimusten lataus epäonnistui.',
     deadlines: { campaign: 'Toimi ennen', notice: 'Irtisano viimeistään', end: 'Päättyy' },

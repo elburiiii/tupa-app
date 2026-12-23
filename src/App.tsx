@@ -8,6 +8,7 @@ import { ContractsPage } from './pages/ContractsPage'
 import { LoginPage } from './pages/LoginPage'
 import { NewContractPage } from './pages/NewContractPage'
 import { NewPasswordPage } from './pages/NewPasswordPage'
+import { SettingsPage } from './pages/SettingsPage'
 import { UploadPage } from './pages/UploadPage'
 import { WelcomePage } from './pages/WelcomePage'
 
@@ -22,10 +23,13 @@ export default function App() {
               <Route element={<Layout />}>
                 <Route path="welcome" element={<WelcomePage />} />
                 <Route path="new-password" element={<NewPasswordPage />} />
+              </Route>
+              <Route element={<Layout tabs />}>
                 <Route element={<RequireOnboarded />}>
                   <Route index element={<ContractsPage />} />
                   <Route path="upload" element={<UploadPage />} />
                   <Route path="contracts/new" element={<NewContractPage />} />
+                  <Route path="settings" element={<SettingsPage />} />
                 </Route>
               </Route>
             </Route>

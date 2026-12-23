@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useLanguage } from '../i18n/useLanguage'
 import { cn } from '../lib/cn'
-import { applyTheme, currentTheme, followsSystem, type Theme } from '../lib/theme'
+import { applyTheme, followsSystem, useTheme } from '../lib/theme'
 
 const icon = 'col-start-1 row-start-1 size-5 transition duration-300 ease-out-soft'
 const hidden = 'scale-50 opacity-0 blur-xs'
@@ -9,15 +9,12 @@ const hidden = 'scale-50 opacity-0 blur-xs'
 /** Sun / moon button. Follows the system setting until the user picks a theme. */
 export function ThemeToggle() {
   const { t } = useLanguage()
-  const [theme, setTheme] = useState<Theme>(currentTheme)
+  const theme = useTheme()
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)')
     const onChange = (event: MediaQueryListEvent) => {
-      if (!followsSystem()) return
-      const next = event.matches ? 'dark' : 'light'
-      applyTheme(next, { save: false })
-      setTheme(next)
+      if (followsSystem()) applyTheme(event.matches ? 'dark' : 'light', { save: false })
     }
     media.addEventListener('change', onChange)
     return () => media.removeEventListener('change', onChange)
@@ -26,16 +23,10 @@ export function ThemeToggle() {
   const isDark = theme === 'dark'
   const label = isDark ? t.theme.toLight : t.theme.toDark
 
-  function toggle() {
-    const next = isDark ? 'light' : 'dark'
-    applyTheme(next, { save: true })
-    setTheme(next)
-  }
-
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={() => applyTheme(isDark ? 'light' : 'dark', { save: true })}
       aria-label={label}
       title={label}
       className="grid size-10 last:-mr-2.5 place-items-center rounded-full text-ink-500 transition active:scale-90 hover:text-ink-950"

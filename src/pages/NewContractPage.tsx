@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { useAuth } from '../auth/context'
 import { ContractForm } from '../components/ContractForm'
 import { DocumentPreview } from '../components/DocumentPreview'
 import { LimitNotice } from '../components/LimitNotice'
-import { inputClass, labelClass } from '../components/ui'
+import { inputClass, labelClass, linkClass } from '../components/ui'
 import { Skeleton } from '../components/Skeleton'
 import { useLanguage } from '../i18n/useLanguage'
 import { createContract, isAtContractLimit } from '../lib/contracts'
@@ -66,7 +66,10 @@ export function NewContractPage() {
   // One layout for both cases, so picking a document does not clear the form.
   return (
     <section className={selectedDocument ? 'lg:mx-[calc(50%-min(50vw,36rem))] lg:px-6' : ''}>
-      <h1 className="mb-6 text-2xl font-bold text-ink-950">{t.form.title}</h1>
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-bold text-ink-950">{t.form.title}</h1>
+        {!selectedDocument && <Link to="/upload" className={`${linkClass} text-sm`}>{t.contracts.upload}</Link>}
+      </div>
       <div className={selectedDocument ? 'grid items-start gap-8 lg:grid-cols-2' : ''}>
         {selectedDocument && (
           <div key="document" className="lg:sticky lg:top-4">

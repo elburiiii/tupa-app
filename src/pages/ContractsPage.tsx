@@ -30,7 +30,8 @@ export function ContractsPage() {
       contracts={contracts}
       today={todayIso()}
       actions={atLimit ? <LimitNotice /> : (
-        <div className="flex gap-2">
+        // Phones have "Add" in the bottom menu.
+        <div className={contracts.length > 0 ? 'flex gap-2 max-sm:hidden' : 'flex gap-2'}>
           <Link to="/contracts/new" className={buttonClass}>{t.contracts.addManually}</Link>
           <Link to="/upload" className={secondaryButtonClass}>{t.contracts.upload}</Link>
         </div>

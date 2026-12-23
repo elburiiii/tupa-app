@@ -77,7 +77,7 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
                 )}
               />
             </span>
-            <span className={s === step ? 'text-ink-950' : 'text-ink-500'}>{t.onboarding.steps[s]}</span>
+            <span className="sr-only">{t.onboarding.steps[s]}</span>
           </li>
         ))}
       </ol>
@@ -86,7 +86,6 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
       {step === 'pick' && (
         <>
           <h1 className="text-2xl font-bold text-ink-950">{t.onboarding.pickTitle}</h1>
-          <p className="mt-2 text-sm text-ink-500">{t.onboarding.pickIntro}</p>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {CHOICES.map((category) => {
               const selected = picked.includes(category)
@@ -128,7 +127,7 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
               {t.onboarding.next}
             </button>
             <button type="button" onClick={() => { setDirection(1); setStep('review') }} className={quietButtonClass}>
-              {t.onboarding.skipAll}
+              {t.onboarding.skip}
             </button>
           </div>
         </>
@@ -148,7 +147,6 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
           <ContractForm
             key={index}
             category={picked[index]}
-            saveLabel={t.onboarding.saveNext}
             onSave={async (input) => {
               await onSave(input)
               advance(contracts.length + 1)
@@ -165,7 +163,6 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
       {step === 'review' && (
         <>
           <h1 className="text-2xl font-bold text-ink-950">{t.onboarding.reviewTitle}</h1>
-          <p className="mt-2 text-sm text-ink-500">{t.onboarding.reviewIntro}</p>
           {contracts.length > 0
             ? <ContractList contracts={contracts} today={todayIso()} />
             : <p className="mt-6 text-ink-500">{t.onboarding.none}</p>}

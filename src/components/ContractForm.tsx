@@ -83,7 +83,7 @@ export function ContractForm({ category: fixedCategory, onSave, saveLabel, befor
     }
   }
 
-  const hint = (text: string) => <span className="mt-1 block text-xs font-normal text-ink-500">{text}</span>
+  const optional = <span className="font-normal text-ink-500">{t.form.optional}</span>
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
@@ -125,13 +125,16 @@ export function ContractForm({ category: fixedCategory, onSave, saveLabel, befor
           </label>
         )}
         <label className={labelClass}>
-          {isSpot ? t.form.monthlyFee : t.form.price}
+          {isSpot ? t.form.monthlyFee : isElectricity ? t.form.averageBill : t.form.price}
           <input
             required inputMode="decimal" pattern={DECIMAL_PATTERN} title={t.form.numberFormat}
             value={form.price} onChange={(e) => update('price', e.target.value)} className={inputClass}
           />
-          {isElectricity && !isSpot && hint(t.form.averageBill)}
-          {showPerMonth && hint(t.form.perMonth(formatEuro(perMonth(price, { price_type: priceType, billing_interval_months: form.interval }), lang)))}
+          {showPerMonth && (
+            <span className="mt-1 block text-xs font-normal text-ink-500">
+              {t.form.perMonth(formatEuro(perMonth(price, { price_type: priceType, billing_interval_months: form.interval }), lang))}
+            </span>
+          )}
         </label>
         <label className={labelClass}>
           {t.form.interval}
@@ -183,18 +186,16 @@ export function ContractForm({ category: fixedCategory, onSave, saveLabel, befor
       <div className="grid items-start gap-5 sm:grid-cols-2">
         {hasEnd && (
           <label className={labelClass}>
-            {form.termType === 'auto_renewing' ? t.form.renewalDate : t.form.endDate}
+            {form.termType === 'auto_renewing' ? t.form.renewalDate : t.form.endDate} {optional}
             <input type="date" value={form.endDate} onChange={(e) => update('endDate', e.target.value)} className={inputClass} />
-            {hint(t.form.endDateHint)}
           </label>
         )}
         <label className={labelClass}>
-          {t.form.noticePeriod}
+          {t.form.noticePeriod} {optional}
           <input
             type="number" min={0} max={3650} step={1}
             value={form.noticeDays} onChange={(e) => update('noticeDays', e.target.value)} className={inputClass}
           />
-          {hint(t.form.noticeHint)}
         </label>
       </div>
 

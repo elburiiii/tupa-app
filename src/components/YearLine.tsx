@@ -34,7 +34,7 @@ export function YearLine({ marks, today, activeId }: YearLineProps) {
       <div className="relative h-12 border-b border-line-strong">
         {/* The next 30 days */}
         <div
-          className="absolute inset-y-0 left-0 rounded-tl-md bg-linear-to-r from-lamp/55 via-lamp/40 via-60% to-transparent dark:from-lamp/30 dark:via-lamp/18"
+          className="absolute inset-y-0 left-0 rounded-tl-md bg-linear-to-r from-accent/18 via-accent/12 via-60% to-transparent"
           style={{ width: `${(ACT_SOON_DAYS / YEAR) * 145}%` }}
         />
         {visible.map(({ id, date }) => {

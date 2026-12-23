@@ -90,7 +90,6 @@ export function UploadPage() {
   return (
     <section>
       <h1 className="text-2xl font-bold text-ink-950">{t.upload.title}</h1>
-      <p className="mt-2 text-sm text-ink-500">{t.upload.intro}</p>
 
       {atLimit ? (
         <div className="mt-6"><LimitNotice /></div>

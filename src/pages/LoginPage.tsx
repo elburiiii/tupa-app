@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router'
 import { useAuth } from '../auth/context'
 import { Header } from '../components/Header'
-import { WindowLight } from '../components/WindowLight'
 import { buttonClass, inputClass, labelClass, linkClass } from '../components/ui'
 import { useLanguage } from '../i18n/useLanguage'
 import { MIN_PASSWORD_LENGTH } from '../lib/config'
@@ -59,13 +58,11 @@ export function LoginPage() {
 
   const copy = t.login[mode]
   return (
-    <div className="relative min-h-screen overflow-hidden">
-      <WindowLight />
+    <div className="min-h-screen">
       <Header logo={t.appName} />
-      <main className="relative mx-auto max-w-3xl px-4 pb-16 pt-10 sm:px-6 sm:pt-20">
-      <div className="max-w-sm">
+      <main className="mx-auto max-w-sm px-4 pb-16 pt-10 sm:pt-20">
       <h1 className="text-3xl font-bold text-ink-950">{copy.title}</h1>
-      <p className="mt-2 text-base text-ink-700">{copy.intro}</p>
+      {mode === 'forgot' && <p className="mt-2 text-ink-700">{t.login.forgotIntro}</p>}
 
       {sent ? (
         <p role="status" className="mt-6 rounded-lg bg-tint p-4 text-sm text-ink-700">{t.login.sent(email.trim())}</p>
@@ -109,7 +106,6 @@ export function LoginPage() {
             {mode === 'signUp' ? t.login.signIn.submit : t.login.signUp.submit}
           </button>
         </p>
-      </div>
       </div>
       </main>
     </div>

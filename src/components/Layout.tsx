@@ -9,20 +9,22 @@ function navClass({ isActive }: { isActive: boolean }) {
 }
 
 /** Header + page container for signed-in pages. */
-export function Layout() {
+export function Layout({ nav = true }: { nav?: boolean }) {
   const { t } = useLanguage()
   return (
     <div className="min-h-screen">
       <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
+        <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 sm:gap-6 py-3">
           <span className="font-bold text-primary">{t.appName}</span>
-          <nav aria-label={t.nav.main} className="flex gap-4">
-            <NavLink to="/" end className={navClass}>{t.nav.contracts}</NavLink>
-            <NavLink to="/upload" className={navClass}>{t.nav.upload}</NavLink>
-          </nav>
-          <div className="ml-auto flex items-center gap-3">
+          {nav && (
+            <nav aria-label={t.nav.main} className="flex gap-3 sm:gap-4">
+              <NavLink to="/" end className={navClass}>{t.nav.contracts}</NavLink>
+              <NavLink to="/upload" className={navClass}>{t.nav.upload}</NavLink>
+            </nav>
+          )}
+          <div className="ml-auto flex items-center gap-2 sm:gap-3">
             <LanguageSwitch />
-            <button type="button" onClick={() => supabase.auth.signOut()} className="text-sm text-ink-500 hover:text-ink-950">
+            <button type="button" onClick={() => supabase.auth.signOut()} className="whitespace-nowrap text-sm text-ink-500 hover:text-ink-950">
               {t.nav.signOut}
             </button>
           </div>

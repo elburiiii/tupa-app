@@ -5,8 +5,8 @@ import { LimitNotice } from '../components/LimitNotice'
 import { buttonClass, secondaryButtonClass } from '../components/ui'
 import { useLanguage } from '../i18n/useLanguage'
 import { FREE_CONTRACT_LIMIT } from '../lib/config'
+import { listActiveContracts } from '../lib/contracts'
 import { todayIso } from '../lib/deadlines'
-import { supabase } from '../lib/supabase'
 import type { ContractRow } from '../lib/types'
 
 /** The signed-in user's active contracts. */
@@ -16,14 +16,7 @@ export function ContractsPage() {
   const [loadError, setLoadError] = useState(false)
 
   useEffect(() => {
-    supabase
-      .from('contracts')
-      .select('*')
-      .eq('status', 'active')
-      .then(({ data, error }) => {
-        if (error) return setLoadError(true)
-        setContracts(data as ContractRow[])
-      })
+    listActiveContracts().then(setContracts, () => setLoadError(true))
   }, [])
 
   if (loadError) return <p role="alert" className="text-red-700">{t.contracts.loadError}</p>
@@ -33,7 +26,7 @@ export function ContractsPage() {
 
   return (
     <section className="mx-auto max-w-3xl">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-ink-950">{t.contracts.title}</h1>
         {!atLimit && (
           <div className="flex gap-2">

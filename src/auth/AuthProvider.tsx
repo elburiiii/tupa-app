@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import { AuthContext } from './context'
 
-/** Tracks the Supabase session. The magic-link redirect is picked up automatically by supabase-js. */
+/** Tracks the Supabase session. Links from confirmation and reset emails are picked up automatically by supabase-js. */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null | undefined>(undefined)
 

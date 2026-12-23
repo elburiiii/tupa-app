@@ -5,7 +5,8 @@ export const fi: Dictionary = {
   appName: 'Tupa',
   loading: 'Ladataan…',
   language: { label: 'Kieli', en: 'englanti', fi: 'suomi' },
-  nav: { contracts: 'Sopimukset', upload: 'Lataa', signOut: 'Kirjaudu ulos', main: 'Päävalikko' },
+  theme: { toDark: 'Vaihda tummaan teemaan', toLight: 'Vaihda vaaleaan teemaan' },
+  nav: { signOut: 'Kirjaudu ulos' },
   login: {
     signUp: {
       title: 'Luo tili',
@@ -38,6 +39,7 @@ export const fi: Dictionary = {
     pickTitle: 'Mistä kaikesta maksat kotona?',
     pickIntro: 'Valitse sopimukset ja tilaukset, joita haluat seurata. Täytät tiedot seuraavaksi.',
     next: 'Jatka',
+    back: 'Takaisin',
     skipAll: 'Ohita toistaiseksi',
     progress: (current: number, total: number) => `${current} / ${total}`,
     saveNext: 'Tallenna ja jatka',
@@ -74,7 +76,7 @@ export const fi: Dictionary = {
     price: 'Laskun hinta (€)',
     spotMargin: 'Marginaali (c/kWh)',
     monthlyFee: 'Perusmaksu (€/kk)',
-    termType: 'Kuinka kauan sopimus kestää?',
+    termType: 'Sopimuksen kesto',
     endDate: 'Päättymispäivä',
     endDateHint: 'Jätä tyhjäksi, jos et tiedä. Ilman päivää ei ole seurattavaa määräpäivää.',
     priceAfter: 'Laskun hinta sen jälkeen (€)',
@@ -112,7 +114,29 @@ export const fi: Dictionary = {
     open_ended: 'Toistaiseksi voimassa',
     auto_renewing: 'Jatkuu automaattisesti',
   },
-  priceTypes: { fixed: 'Kiinteä hinta', spot: 'Pörssisähkö', variable: 'Vaihtuva hinta' },
+  priceChoices: { fixed: 'Kiinteä', spot: 'Pörssi', variable: 'Vaihtuva' },
+  termChoices: { fixed_term: 'Määräaikainen', open_ended: 'Toistaiseksi', auto_renewing: 'Uusiutuva' },
+  timeLeft: (days: number) => {
+    if (days === 0) return 'Viimeinen päivä tänään'
+    if (days <= 30) return days === 1 ? '1 päivä jäljellä' : `${days} päivää jäljellä`
+    const months = Math.floor(days / 30.4)
+    return months === 1 ? '1 kuukausi jäljellä' : `${months} kuukautta jäljellä`
+  },
+  next: {
+    nothing: (days: number) => `Ei hoidettavaa seuraavaan ${days} päivään`,
+    priceChanges: (name: string, now: string, after: string, date: string) =>
+      `${name}: laskun hinta muuttuu ${date}. Nyt ${now}, sen jälkeen ${after}.`,
+    campaignEnds: (name: string, date: string) => `${name}: kampanjahinta päättyy ${date}.`,
+    notice: (name: string, date: string) => `${name}: jos haluat lopettaa, irtisano viimeistään ${date}.`,
+    end: (name: string, date: string) => `${name}: sopimus päättyy ${date}.`,
+    others: (count: number) => `Lisäksi ${count} ${count === 1 ? 'muu' : 'muuta'} hoidettavana 30 päivän sisällä.`,
+  },
+  details: {
+    notice: 'Irtisanomisaika',
+    days: (days: number) => (days === 1 ? '1 päivä' : `${days} päivää`),
+    unknown: 'Ei täytetty',
+    perYear: 'Hinta vuodessa nyt',
+  },
   spotPrice: (margin: string, fee: string | null) =>
     fee ? `Pörssisähkö ${margin} c/kWh + ${fee}/kk` : `Pörssisähkö ${margin} c/kWh`,
   intervals: {
@@ -130,18 +154,16 @@ export const fi: Dictionary = {
     upload: 'Lataa asiakirja',
     addManually: 'Lisää käsin',
     loadError: 'Sopimusten lataus epäonnistui.',
-    deadlines: { campaign: 'Toimi ennen hinnan muutosta', notice: 'Irtisano viimeistään', end: 'Päättyy' },
+    deadlines: { campaign: 'Toimi ennen', notice: 'Irtisano viimeistään', end: 'Päättyy' },
     noDeadline: 'Päättymispäivä puuttuu',
     overdue: 'Mennyt',
-    cancelAnytime: (days: number | null) =>
-      days == null ? 'Irtisanottavissa milloin vain' : `Irtisanottavissa milloin vain, irtisanomisaika ${days} pv`,
+    cancelAnytime: 'Ei päättymispäivää',
   },
   dashboard: {
-    actSoon: 'Hoidettava 30 päivän sisällä',
     monthly: 'Kuukausikulut',
     extra: 'Lisähinta vuodessa, jos et tee mitään',
     spotNote: 'Ei sisällä pörssisähkön energiaa',
-    then: (price: string) => `→ sen jälkeen ${price}`,
+    then: (now: string, after: string) => `${now}, sen jälkeen ${after}`,
     example: 'Esikatselu. Syöttämiäsi tietoja ei tallenneta.',
   },
   limit: {

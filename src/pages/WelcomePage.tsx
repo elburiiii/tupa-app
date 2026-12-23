@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../auth/context'
 import { Onboarding } from '../components/Onboarding'
+import { Skeleton } from '../components/Skeleton'
 import { useLanguage } from '../i18n/useLanguage'
 import { createContract, listActiveContracts } from '../lib/contracts'
 import { markOnboarded } from '../lib/profile'
@@ -19,8 +20,8 @@ export function WelcomePage() {
     listActiveContracts().then(setContracts, () => setLoadError(true))
   }, [])
 
-  if (loadError) return <p role="alert" className="text-red-700">{t.contracts.loadError}</p>
-  if (!contracts || !session) return <p className="text-ink-500">{t.loading}</p>
+  if (loadError) return <p role="alert" className="text-danger">{t.contracts.loadError}</p>
+  if (!contracts || !session) return <Skeleton />
 
   const userId = session.user.id
   return (

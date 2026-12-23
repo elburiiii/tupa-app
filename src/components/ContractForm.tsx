@@ -108,7 +108,7 @@ export function ContractForm({ category: fixedCategory, onSave, saveLabel, befor
         <Choice
           legend={t.form.priceType}
           name="priceType"
-          options={PRICE_TYPES.map((value) => ({ value, label: t.priceTypes[value] }))}
+          options={PRICE_TYPES.map((value) => ({ value, label: t.priceChoices[value] }))}
           value={form.electricityPrice}
           onChange={(value) => update('electricityPrice', value)}
         />
@@ -145,7 +145,7 @@ export function ContractForm({ category: fixedCategory, onSave, saveLabel, befor
         </label>
       </div>
 
-      <div className="rounded-lg border border-line-strong bg-surface p-4">
+      <div className="rounded-lg border border-line-strong p-4">
         <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-ink-700">
           <input
             type="checkbox"
@@ -156,7 +156,7 @@ export function ContractForm({ category: fixedCategory, onSave, saveLabel, befor
           {t.form.hasCampaign}
         </label>
         {form.hasCampaign && (
-          <div className="mt-4 grid items-start gap-5 sm:grid-cols-2">
+          <div className="appear mt-4 grid items-start gap-5 sm:grid-cols-2">
             <label className={labelClass}>
               {t.form.campaignEnd}
               <input type="date" required value={form.campaignEnd} onChange={(e) => update('campaignEnd', e.target.value)} className={inputClass} />
@@ -175,7 +175,7 @@ export function ContractForm({ category: fixedCategory, onSave, saveLabel, befor
       <Choice
         legend={t.form.termType}
         name="termType"
-        options={TERM_TYPES.map((value) => ({ value, label: t.termTypes[value] }))}
+        options={TERM_TYPES.map((value) => ({ value, label: t.termChoices[value] }))}
         value={form.termType}
         onChange={(value) => update('termType', value)}
       />
@@ -198,9 +198,9 @@ export function ContractForm({ category: fixedCategory, onSave, saveLabel, befor
         </label>
       </div>
 
-      {failed && <p role="alert" className="text-sm text-red-700">{t.form.error}</p>}
-      <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" disabled={saving} className={buttonClass}>
+      {failed && <p role="alert" className="text-sm font-medium text-danger">{t.form.error}</p>}
+      <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+        <button type="submit" disabled={saving} aria-busy={saving} className={buttonClass}>
           {saving ? t.form.saving : saveLabel ?? t.form.save}
         </button>
         {actions}

@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router'
 import { useAuth } from '../auth/context'
-import { LanguageSwitch } from '../components/LanguageSwitch'
+import { Header } from '../components/Header'
+import { WindowLight } from '../components/WindowLight'
 import { buttonClass, inputClass, labelClass, linkClass } from '../components/ui'
 import { useLanguage } from '../i18n/useLanguage'
 import { MIN_PASSWORD_LENGTH } from '../lib/config'
@@ -58,13 +59,13 @@ export function LoginPage() {
 
   const copy = t.login[mode]
   return (
-    <main className="mx-auto max-w-sm px-4 py-12">
-      <div className="mb-10 flex items-center justify-between">
-        <span className="text-lg font-bold text-primary">{t.appName}</span>
-        <LanguageSwitch />
-      </div>
-      <h1 className="text-2xl font-bold text-ink-950">{copy.title}</h1>
-      <p className="mt-2 text-sm text-ink-500">{copy.intro}</p>
+    <div className="relative min-h-screen overflow-hidden">
+      <WindowLight />
+      <Header logo={t.appName} />
+      <main className="relative mx-auto max-w-3xl px-4 pb-16 pt-10 sm:px-6 sm:pt-20">
+      <div className="max-w-sm">
+      <h1 className="text-3xl font-bold text-ink-950">{copy.title}</h1>
+      <p className="mt-2 text-base text-ink-700">{copy.intro}</p>
 
       {sent ? (
         <p role="status" className="mt-6 rounded-lg bg-tint p-4 text-sm text-ink-700">{t.login.sent(email.trim())}</p>
@@ -91,8 +92,8 @@ export function LoginPage() {
               )}
             </label>
           )}
-          {error && <p role="alert" className="text-sm text-red-700">{t.login[error]}</p>}
-          <button type="submit" disabled={busy} className={`${buttonClass} w-full`}>
+          {error && <p role="alert" className="text-sm text-danger">{t.login[error]}</p>}
+          <button type="submit" disabled={busy} aria-busy={busy} className={`${buttonClass} w-full`}>
             {busy ? t.login.sending : copy.submit}
           </button>
         </form>
@@ -109,6 +110,8 @@ export function LoginPage() {
           </button>
         </p>
       </div>
-    </main>
+      </div>
+      </main>
+    </div>
   )
 }

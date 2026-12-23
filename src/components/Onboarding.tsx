@@ -1,13 +1,13 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { useLanguage } from '../i18n/useLanguage'
 import { cn } from '../lib/cn'
 import { FREE_CONTRACT_LIMIT } from '../lib/config'
 import { todayIso } from '../lib/deadlines'
 import type { ContractCategory, ContractInput, ContractRow } from '../lib/types'
 import { ContractForm } from './ContractForm'
-import { ContractList } from './Dashboard'
+import { ContractList } from './ContractList'
 import { LimitNotice } from './LimitNotice'
-import { buttonClass, secondaryButtonClass } from './ui'
+import { buttonClass, linkClass, quietButtonClass, secondaryButtonClass } from './ui'
 
 /** Order shown to the user. Loans are left out of the first steps on purpose. */
 const CHOICES: ContractCategory[] = [
@@ -27,6 +27,7 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
   const [step, setStep] = useState<'pick' | 'fill' | 'review'>(contracts.length ? 'review' : 'pick')
   const [picked, setPicked] = useState<ContractCategory[]>([])
   const [index, setIndex] = useState(0)
+  const [direction, setDirection] = useState<1 | -1>(1)
   const [finishing, setFinishing] = useState(false)
   const [failed, setFailed] = useState(false)
   const atLimit = contracts.length >= FREE_CONTRACT_LIMIT
@@ -38,6 +39,7 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
 
   function advance(savedCount: number) {
     window.scrollTo(0, 0)
+    setDirection(1)
     if (index + 1 < picked.length && savedCount < FREE_CONTRACT_LIMIT) setIndex(index + 1)
     else setStep('review')
   }
@@ -45,6 +47,7 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
   function pickMore() {
     setPicked([])
     setIndex(0)
+    setDirection(-1)
     setStep('pick')
   }
 
@@ -62,16 +65,24 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
   const steps = ['pick', 'fill', 'review'] as const
 
   return (
-    <section className="mx-auto max-w-2xl">
-      <ol className="mb-8 grid grid-cols-3 gap-2">
+    <section className="overflow-x-clip">
+      <ol className="mb-10 grid grid-cols-3 gap-2">
         {steps.map((s, i) => (
           <li key={s} aria-current={s === step ? 'step' : undefined} className="text-xs font-medium">
-            <span className={cn('mb-2 block h-1 rounded-full', i <= steps.indexOf(step) ? 'bg-accent' : 'bg-line-strong')} />
+            <span className="mb-2 block h-1 overflow-hidden rounded-full bg-line-strong">
+              <span
+                className={cn(
+                  'block h-full origin-left bg-accent transition-transform duration-400 ease-out-soft',
+                  i > steps.indexOf(step) && 'scale-x-0',
+                )}
+              />
+            </span>
             <span className={s === step ? 'text-ink-950' : 'text-ink-500'}>{t.onboarding.steps[s]}</span>
           </li>
         ))}
       </ol>
 
+      <div key={`${step}-${index}`} className="step-in" style={{ '--from': direction } as CSSProperties}>
       {step === 'pick' && (
         <>
           <h1 className="text-2xl font-bold text-ink-950">{t.onboarding.pickTitle}</h1>
@@ -86,29 +97,37 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
                   aria-pressed={selected}
                   onClick={() => toggle(category)}
                   className={cn(
-                    'flex min-h-16 items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-sm font-semibold',
-                    selected ? 'border-accent bg-tint text-primary' : 'border-line-strong bg-surface text-ink-900 hover:border-ink-400',
+                    'flex min-h-14 items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-sm font-semibold transition duration-150 active:scale-[0.97]',
+                    selected ? 'border-accent bg-tint text-ink-950' : 'border-line-strong bg-surface text-ink-900 hover:border-ink-400',
                   )}
                 >
                   {t.categories[category]}
                   <span
                     aria-hidden
                     className={cn(
-                      'grid size-5 shrink-0 place-items-center rounded-full border text-xs',
-                      selected ? 'border-accent bg-accent text-white' : 'border-line-strong',
+                      'grid size-5 shrink-0 place-items-center rounded-full border transition-colors',
+                      selected ? 'border-accent bg-accent text-on-accent' : 'border-line-strong',
                     )}
                   >
-                    {selected && '✓'}
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={cn('size-3 transition-opacity', !selected && 'opacity-0')}>
+                      <path
+                        d="m2.5 6.3 2.3 2.3 4.7-5"
+                        pathLength={1}
+                        strokeDasharray={1}
+                        className="transition-[stroke-dashoffset] duration-200"
+                        strokeDashoffset={selected ? 0 : 1.2}
+                      />
+                    </svg>
                   </span>
                 </button>
               )
             })}
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <button type="button" disabled={!picked.length} onClick={() => setStep('fill')} className={buttonClass}>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <button type="button" disabled={!picked.length} onClick={() => { setDirection(1); setStep('fill') }} className={buttonClass}>
               {t.onboarding.next}
             </button>
-            <button type="button" onClick={() => setStep('review')} className={secondaryButtonClass}>
+            <button type="button" onClick={() => { setDirection(1); setStep('review') }} className={quietButtonClass}>
               {t.onboarding.skipAll}
             </button>
           </div>
@@ -117,7 +136,14 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
 
       {step === 'fill' && (
         <>
-          <p className="text-sm font-medium text-accent">{t.onboarding.progress(index + 1, picked.length)}</p>
+          <div className="flex items-center justify-between text-sm">
+            <p className="text-ink-500">{t.onboarding.progress(index + 1, picked.length)}</p>
+            {index === 0 && (
+              <button type="button" onClick={() => { setDirection(-1); setStep('pick') }} className={linkClass}>
+                {t.onboarding.back}
+              </button>
+            )}
+          </div>
           <h1 className="mb-6 mt-1 text-2xl font-bold text-ink-950">{t.categories[picked[index]]}</h1>
           <ContractForm
             key={index}
@@ -128,7 +154,7 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
               advance(contracts.length + 1)
             }}
             actions={
-              <button type="button" onClick={() => advance(contracts.length)} className={secondaryButtonClass}>
+              <button type="button" onClick={() => advance(contracts.length)} className={quietButtonClass}>
                 {t.onboarding.skip}
               </button>
             }
@@ -144,15 +170,16 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
             ? <ContractList contracts={contracts} today={todayIso()} />
             : <p className="mt-6 text-ink-500">{t.onboarding.none}</p>}
           {atLimit && <div className="mt-6"><LimitNotice /></div>}
-          {failed && <p role="alert" className="mt-6 text-sm text-red-700">{t.onboarding.finishError}</p>}
-          <div className="mt-8 flex flex-wrap gap-3">
-            <button type="button" disabled={finishing} onClick={finish} className={buttonClass}>{t.onboarding.finish}</button>
+          {failed && <p role="alert" className="mt-6 text-sm text-danger">{t.onboarding.finishError}</p>}
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <button type="button" disabled={finishing} aria-busy={finishing} onClick={finish} className={buttonClass}>{t.onboarding.finish}</button>
             {!atLimit && (
               <button type="button" onClick={pickMore} className={secondaryButtonClass}>{t.onboarding.addMore}</button>
             )}
           </div>
         </>
       )}
+      </div>
     </section>
   )
 }

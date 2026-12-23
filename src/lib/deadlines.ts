@@ -10,6 +10,11 @@ export function addDays(iso: string, days: number): string {
   return date.toISOString().slice(0, 10)
 }
 
+/** Whole days from one date to another; negative when it has passed. */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000)
+}
+
 function deadlines(contract: ContractRow): Deadline[] {
   const found: Deadline[] = []
   if (contract.campaign_end_date) {

@@ -1,4 +1,4 @@
-import { cn } from '../lib/cn'
+import type { CSSProperties } from 'react'
 
 interface ChoiceProps<T extends string> {
   legend: string
@@ -8,21 +8,25 @@ interface ChoiceProps<T extends string> {
   onChange: (value: T) => void
 }
 
-/** A short list of options shown side by side (radio buttons). */
+/** A few options on one line (radio buttons). The marker slides to the chosen one. */
 export function Choice<T extends string>({ legend, name, options, value, onChange }: ChoiceProps<T>) {
+  const index = options.findIndex((option) => option.value === value)
   return (
     <fieldset>
       <legend className="text-sm font-medium text-ink-700">{legend}</legend>
-      <div className="mt-1 grid gap-2 sm:auto-cols-fr sm:grid-flow-col">
+      <div
+        className="relative mt-1.5 grid auto-cols-fr grid-flow-col rounded-lg bg-ink-900/7 p-1 dark:bg-ink-900/10"
+        style={{ '--n': options.length } as CSSProperties}
+      >
+        <span
+          aria-hidden
+          className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/var(--n))] rounded-md bg-surface shadow-raised transition-transform duration-250 ease-out-soft dark:bg-tint-ring"
+          style={{ transform: `translateX(${index * 100}%)` }}
+        />
         {options.map((option) => (
           <label
             key={option.value}
-            className={cn(
-              'cursor-pointer rounded-lg border px-3 py-2 text-center text-sm font-medium has-focus-visible:ring-2 has-focus-visible:ring-accent',
-              option.value === value
-                ? 'border-accent bg-tint text-primary'
-                : 'border-line-strong bg-surface text-ink-700 hover:bg-canvas',
-            )}
+            className="relative grid min-h-10 cursor-pointer place-items-center whitespace-nowrap rounded-md px-1 text-sm font-medium text-ink-700 transition-colors hover:text-ink-950 has-checked:text-ink-950 has-focus-visible:outline-2 has-focus-visible:outline-accent sm:min-h-8"
           >
             <input
               type="radio"

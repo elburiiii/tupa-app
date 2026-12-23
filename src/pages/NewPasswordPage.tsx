@@ -35,7 +35,7 @@ export function NewPasswordPage() {
           />
           <span className="mt-1 block text-xs font-normal text-ink-500">{t.login.passwordHint(MIN_PASSWORD_LENGTH)}</span>
         </label>
-        {failed && <p role="alert" className="text-sm text-red-700">{t.login.errorNewPassword}</p>}
+        {failed && <p role="alert" className="text-sm text-danger">{t.login.errorNewPassword}</p>}
         <button type="submit" disabled={busy} className={buttonClass}>{t.login.newPasswordSubmit}</button>
       </form>
     </section>

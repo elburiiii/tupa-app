@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/inter'
 import './index.css'
 import { Dashboard } from './components/Dashboard'
-import { LanguageSwitch } from './components/LanguageSwitch'
+import { Header } from './components/Header'
 import { Onboarding } from './components/Onboarding'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import { useLanguage } from './i18n/useLanguage'
@@ -20,19 +20,11 @@ function Preview() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-          <span className="font-bold text-primary">{t.appName}</span>
-          <LanguageSwitch />
-        </div>
-      </header>
-      <main className="mx-auto max-w-3xl px-4 py-8">
+      <Header logo={t.appName} />
+      <main className="mx-auto max-w-3xl px-4 pb-20 pt-6 sm:px-6">
         <p className="mb-6 rounded-lg bg-tint p-3 text-sm text-ink-700">{t.dashboard.example}</p>
         {done ? (
-          <>
-            <h1 className="text-2xl font-bold text-ink-950">{t.contracts.title}</h1>
-            <Dashboard contracts={contracts} today={today} />
-          </>
+          <Dashboard contracts={contracts} today={today} />
         ) : (
           <Onboarding
             contracts={contracts}

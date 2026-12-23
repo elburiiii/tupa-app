@@ -56,8 +56,21 @@ export function formatNumber(value: number, lang: Language): string {
   return new Intl.NumberFormat(LOCALES[lang], { maximumFractionDigits: 3 }).format(value)
 }
 
-/** Formats a YYYY-MM-DD date (14.11.2026 vs 14/11/2026) without time-zone shifts. */
-export function formatDate(isoDate: string, lang: Language): string {
+function localDate(isoDate: string): Date {
   const [year, month, day] = isoDate.split('-').map(Number)
-  return new Intl.DateTimeFormat(LOCALES[lang]).format(new Date(year, month - 1, day))
+  return new Date(year, month - 1, day)
+}
+
+/** Formats a YYYY-MM-DD date (14.11.2026 vs 14 Nov 2026) without time-zone shifts. */
+export function formatDate(isoDate: string, lang: Language): string {
+  return new Intl.DateTimeFormat(LOCALES[lang], {
+    day: 'numeric', month: lang === 'fi' ? 'numeric' : 'short', year: 'numeric',
+  }).format(localDate(isoDate))
+}
+
+/** Month name for the year line: "tammi" / "Jan", or one letter on phones. */
+export function monthNames(isoDate: string, lang: Language): { short: string; letter: string } {
+  const name = new Intl.DateTimeFormat(LOCALES[lang], { month: lang === 'fi' ? 'long' : 'short' }).format(localDate(isoDate))
+  const short = name.replace(/kuuta?$/, '')
+  return { short, letter: short[0].toUpperCase() }
 }

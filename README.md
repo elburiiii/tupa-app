@@ -47,6 +47,7 @@ src/i18n/              fi.ts (default) and en.ts — en.ts defines the shape, fi
 src/auth/              session provider, RequireAuth route guard
 src/lib/               supabase client, types, file checks, deadline sorting, config
 src/components/        ContractForm, Onboarding, Dashboard: no database access, shared with demo.html
+src/index.css          colours for light and dark mode, animations
 src/pages/             Login, NewPassword, Welcome (first run), Contracts, Upload, NewContract
 ```
 
@@ -60,3 +61,4 @@ src/pages/             Login, NewPassword, Welcome (first run), Contracts, Uploa
 - **Prices**: `price_amount` is per bill (`billing_interval_months`), except for spot electricity, where it is the base fee per month.
 - **First run**: `profiles.onboarded_at` is null until the user finishes the first-run steps.
 - **Free tier**: `FREE_CONTRACT_LIMIT` (5, in `src/lib/config.ts`) active contracts. Enforced in the UI only (upload/new-contract forms are replaced by an upgrade message); there is no database limit yet.
+- **Dark mode** follows the device until the user picks a theme (`tupa:theme` in the browser, same as the landing page). `public/theme-init.js` applies it before the page is drawn.

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Navigate, Outlet } from 'react-router'
+import { Skeleton } from '../components/Skeleton'
 import { useLanguage } from '../i18n/useLanguage'
 import { isOnboarded } from '../lib/profile'
 import { useAuth } from './context'
@@ -15,8 +16,8 @@ export function RequireOnboarded() {
     if (userId) isOnboarded(userId).then((done) => setState(done ? 'yes' : 'no'), () => setState('error'))
   }, [userId])
 
-  if (state === 'loading') return <p className="text-ink-500">{t.loading}</p>
-  if (state === 'error') return <p role="alert" className="text-red-700">{t.contracts.loadError}</p>
+  if (state === 'loading') return <Skeleton />
+  if (state === 'error') return <p role="alert" className="text-danger">{t.contracts.loadError}</p>
   if (state === 'no') return <Navigate to="/welcome" replace />
   return <Outlet />
 }

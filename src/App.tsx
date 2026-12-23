@@ -19,11 +19,9 @@ export default function App() {
           <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route element={<RequireAuth />}>
-              <Route element={<Layout nav={false} />}>
+              <Route element={<Layout />}>
                 <Route path="welcome" element={<WelcomePage />} />
                 <Route path="new-password" element={<NewPasswordPage />} />
-              </Route>
-              <Route element={<Layout />}>
                 <Route element={<RequireOnboarded />}>
                   <Route index element={<ContractsPage />} />
                   <Route path="upload" element={<UploadPage />} />

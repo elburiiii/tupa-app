@@ -1,0 +1,16 @@
+import type { ReactNode } from 'react'
+import { LanguageSwitch } from './LanguageSwitch'
+import { ThemeToggle } from './ThemeToggle'
+
+export function Header({ logo, children }: { logo: ReactNode; children?: ReactNode }) {
+  return (
+    <header className="relative z-10 mx-auto flex h-18 max-w-3xl items-center justify-between px-4 sm:px-6">
+      <span className="text-lg font-bold tracking-tight text-ink-950">{logo}</span>
+      <div className="flex items-center gap-1">
+        <LanguageSwitch />
+        <ThemeToggle />
+        {children}
+      </div>
+    </header>
+  )
+}

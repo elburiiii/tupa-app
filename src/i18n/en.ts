@@ -6,7 +6,8 @@ export const en = {
   appName: 'Tupa',
   loading: 'Loading…',
   language: { label: 'Language', en: 'English', fi: 'Finnish' },
-  nav: { contracts: 'Contracts', upload: 'Upload', signOut: 'Sign out', main: 'Main menu' },
+  theme: { toDark: 'Switch to dark mode', toLight: 'Switch to light mode' },
+  nav: { signOut: 'Sign out' },
   login: {
     signUp: {
       title: 'Create your account',
@@ -39,6 +40,7 @@ export const en = {
     pickTitle: 'What do you pay for at home?',
     pickIntro: 'Choose the contracts and subscriptions you want to keep track of. You fill in the details next.',
     next: 'Continue',
+    back: 'Back',
     skipAll: 'Skip for now',
     progress: (current: number, total: number) => `${current} of ${total}`,
     saveNext: 'Save and continue',
@@ -75,7 +77,7 @@ export const en = {
     price: 'Price per bill (€)',
     spotMargin: 'Margin (c/kWh)',
     monthlyFee: 'Base fee (€/month)',
-    termType: 'How long does it last?',
+    termType: 'Contract length',
     endDate: 'End date',
     endDateHint: 'Leave empty if you don’t know it. Without a date there is no deadline to track.',
     priceAfter: 'Price per bill after that (€)',
@@ -113,7 +115,29 @@ export const en = {
     open_ended: 'Open-ended',
     auto_renewing: 'Auto-renewing',
   },
-  priceTypes: { fixed: 'Fixed price', spot: 'Spot price', variable: 'Variable price' },
+  priceChoices: { fixed: 'Fixed', spot: 'Spot', variable: 'Variable' },
+  termChoices: { fixed_term: 'Fixed-term', open_ended: 'Open-ended', auto_renewing: 'Renews' },
+  timeLeft: (days: number) => {
+    if (days === 0) return 'Last day today'
+    if (days <= 30) return days === 1 ? '1 day left' : `${days} days left`
+    const months = Math.floor(days / 30.4)
+    return months === 1 ? '1 month left' : `${months} months left`
+  },
+  next: {
+    nothing: (days: number) => `Nothing to do in the next ${days} days`,
+    priceChanges: (name: string, now: string, after: string, date: string) =>
+      `${name} goes from ${now} to ${after} per bill on ${date}.`,
+    campaignEnds: (name: string, date: string) => `The campaign price for ${name} ends on ${date}.`,
+    notice: (name: string, date: string) => `If you want to leave ${name}, give notice by ${date}.`,
+    end: (name: string, date: string) => `The ${name} contract ends on ${date}.`,
+    others: (count: number) => `${count} more ${count === 1 ? 'needs' : 'need'} attention within 30 days.`,
+  },
+  details: {
+    notice: 'Notice period',
+    days: (days: number) => (days === 1 ? '1 day' : `${days} days`),
+    unknown: 'Not filled in',
+    perYear: 'Cost per year now',
+  },
   spotPrice: (margin: string, fee: string | null) =>
     fee ? `Spot price ${margin} c/kWh + ${fee}/month` : `Spot price ${margin} c/kWh`,
   intervals: {
@@ -131,18 +155,16 @@ export const en = {
     upload: 'Upload document',
     addManually: 'Add by hand',
     loadError: 'Could not load contracts.',
-    deadlines: { campaign: 'Act before the price changes', notice: 'Give notice by', end: 'Ends on' },
+    deadlines: { campaign: 'Act before', notice: 'Give notice by', end: 'Ends' },
     noDeadline: 'End date missing',
     overdue: 'Passed',
-    cancelAnytime: (days: number | null) =>
-      days == null ? 'Cancel anytime' : `Cancel anytime, ${days} days’ notice`,
+    cancelAnytime: 'No end date',
   },
   dashboard: {
-    actSoon: 'To act on within 30 days',
     monthly: 'Monthly cost',
     extra: 'Extra per year if you do nothing',
     spotNote: 'Spot energy not included',
-    then: (price: string) => `→ then ${price}`,
+    then: (now: string, after: string) => `${now}, then ${after}`,
     example: 'Preview. What you type is not saved.',
   },
   limit: {

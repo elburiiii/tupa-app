@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { formatEuro } from '../i18n/context'
+import { formatEuro, type Language } from '../i18n/context'
 import { useLanguage } from '../i18n/useLanguage'
 import { perMonth } from '../lib/summary'
 import {
@@ -17,7 +17,16 @@ function parseDecimal(value: string): number | null {
   return value.trim() && Number.isFinite(number) ? number : null
 }
 
+/** 3.9 → "3,90" in Finnish, "3.90" in English. */
+function toField(value: number | null | undefined, lang: Language): string {
+  if (value == null) return ''
+  const text = Number.isInteger(value) ? String(value) : value.toFixed(3).replace(/(\.\d\d)0$/, '$1')
+  return lang === 'fi' ? text.replace('.', ',') : text
+}
+
 interface ContractFormProps {
+  /** An existing contract to change. */
+  initial?: ContractInput
   /** Fixes the category and hides its field. */
   category?: ContractCategory
   onSave: (input: ContractInput) => Promise<void>
@@ -29,23 +38,23 @@ interface ContractFormProps {
 }
 
 /** The contract fields. Knows nothing about the database, so the preview can use it too. */
-export function ContractForm({ category: fixedCategory, onSave, saveLabel, before, actions }: ContractFormProps) {
+export function ContractForm({ initial, category: fixedCategory, onSave, saveLabel, before, actions }: ContractFormProps) {
   const { t, lang } = useLanguage()
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
   const [form, setForm] = useState({
-    provider: '',
-    category: fixedCategory ?? ('electricity' as ContractCategory),
-    electricityPrice: 'spot' as PriceType,
-    price: '',
-    margin: '',
-    interval: 1 as BillingInterval,
-    hasCampaign: false,
-    campaignEnd: '',
-    priceAfter: '',
-    termType: 'open_ended' as TermType,
-    endDate: '',
-    noticeDays: '',
+    provider: initial?.provider_name ?? '',
+    category: initial?.category ?? fixedCategory ?? ('electricity' as ContractCategory),
+    electricityPrice: (initial?.category === 'electricity' ? initial.price_type : 'spot') as PriceType,
+    price: toField(initial?.price_amount, lang),
+    margin: toField(initial?.spot_margin_cents_kwh, lang),
+    interval: initial?.billing_interval_months ?? (1 as BillingInterval),
+    hasCampaign: initial?.campaign_end_date != null,
+    campaignEnd: initial?.campaign_end_date ?? '',
+    priceAfter: toField(initial?.price_after_amount, lang),
+    termType: initial?.term_type ?? ('open_ended' as TermType),
+    endDate: initial?.end_date ?? '',
+    noticeDays: initial?.notice_period_days?.toString() ?? '',
   })
 
   function update<K extends keyof typeof form>(key: K, value: (typeof form)[K]) {

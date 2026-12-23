@@ -49,10 +49,12 @@ interface ContractListProps {
   today: string
   /** Called with the contract being pointed at or focused. */
   onActive?: (id: string | null) => void
+  onEdit: (contract: ContractRow) => void
+  onDelete: (contract: ContractRow) => void
 }
 
 /** Contracts sorted by the next date to act by. A row opens to show the rest. */
-export function ContractList({ contracts, today, onActive }: ContractListProps) {
+export function ContractList({ contracts, today, onActive, onEdit, onDelete }: ContractListProps) {
   const { t, lang } = useLanguage()
   const [openId, setOpenId] = useState<string | null>(null)
 
@@ -94,7 +96,8 @@ export function ContractList({ contracts, today, onActive }: ContractListProps) 
                 open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr] opacity-0',
               )}
             >
-              <dl className="grid grid-cols-2 gap-x-4 overflow-hidden text-sm sm:grid-cols-3">
+              <div className="overflow-hidden">
+              <dl className="grid grid-cols-2 gap-x-4 text-sm sm:grid-cols-3">
                 {details(contract, today, t, lang).map(([label, value]) => (
                   <div key={label} className="pb-4">
                     <dt className="text-ink-500">{label}</dt>
@@ -102,6 +105,15 @@ export function ContractList({ contracts, today, onActive }: ContractListProps) 
                   </div>
                 ))}
               </dl>
+              <div className="flex gap-5 pb-2 text-sm font-semibold">
+                <button type="button" onClick={() => onEdit(contract)} className="min-h-11 text-accent underline-offset-4 hover:underline">
+                  {t.contracts.edit}
+                </button>
+                <button type="button" onClick={() => onDelete(contract)} className="min-h-11 text-danger underline-offset-4 hover:underline">
+                  {t.contracts.delete}
+                </button>
+              </div>
+              </div>
             </div>
           </li>
         )

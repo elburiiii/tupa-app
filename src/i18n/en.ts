@@ -80,6 +80,7 @@ export const en = {
     campaignEnd: 'Campaign ends',
     numberFormat: 'A number such as 4.90',
     optional: 'optional',
+    cancel: 'Cancel',
     save: 'Save',
     saving: 'Saving…',
     required: 'Required',
@@ -131,7 +132,15 @@ export const en = {
     1: 'Every month', 2: 'Every 2 months', 3: 'Every 3 months',
     4: 'Every 4 months', 6: 'Every 6 months', 12: 'Once a year',
   },
+  undo: {
+    undo: 'Undo',
+    deleted: (name: string) => `${name} deleted`,
+    deleteFailed: 'Could not delete the contract. Try again.',
+    undoFailed: 'Could not bring the contract back. Add it again.',
+  },
   contracts: {
+    edit: 'Edit',
+    delete: 'Delete',
     title: 'Your contracts',
     empty: 'No contracts yet.',
     upload: 'Upload',

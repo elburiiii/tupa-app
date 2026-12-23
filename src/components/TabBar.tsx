@@ -36,7 +36,7 @@ export function TabBar() {
   const settle = useRef(0)
 
   const tabs = [
-    { to: '/', label: t.tabs.contracts, icon: ICONS.contracts, open: pathname === '/' },
+    { to: '/', label: t.tabs.contracts, icon: ICONS.contracts, open: pathname === '/' || (pathname.startsWith('/contracts/') && pathname !== '/contracts/new') },
     { to: '/contracts/new', label: t.tabs.add, icon: ICONS.add, open: pathname === '/contracts/new' || pathname === '/upload' },
     { to: '/settings', label: t.tabs.settings, icon: ICONS.settings, open: pathname === '/settings' },
   ]

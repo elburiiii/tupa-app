@@ -5,6 +5,7 @@ import { RequireOnboarded } from './auth/RequireOnboarded'
 import { Layout } from './components/Layout'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import { ContractsPage } from './pages/ContractsPage'
+import { EditContractPage } from './pages/EditContractPage'
 import { LoginPage } from './pages/LoginPage'
 import { NewContractPage } from './pages/NewContractPage'
 import { NewPasswordPage } from './pages/NewPasswordPage'
@@ -29,6 +30,7 @@ export default function App() {
                   <Route index element={<ContractsPage />} />
                   <Route path="upload" element={<UploadPage />} />
                   <Route path="contracts/new" element={<NewContractPage />} />
+                  <Route path="contracts/:id" element={<EditContractPage />} />
                   <Route path="settings" element={<SettingsPage />} />
                 </Route>
               </Route>

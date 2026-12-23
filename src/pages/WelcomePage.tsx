@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router'
 import { useAuth } from '../auth/context'
 import { Onboarding } from '../components/Onboarding'
 import { Skeleton } from '../components/Skeleton'
+import { useDeleteWithUndo } from '../components/useDeleteWithUndo'
 import { useLanguage } from '../i18n/useLanguage'
-import { createContract, listActiveContracts } from '../lib/contracts'
+import { createContract, deleteContract, listActiveContracts, restoreContract, updateContract } from '../lib/contracts'
 import { markOnboarded } from '../lib/profile'
 import type { ContractRow } from '../lib/types'
 
@@ -15,6 +16,10 @@ export function WelcomePage() {
   const navigate = useNavigate()
   const [contracts, setContracts] = useState<ContractRow[] | null>(null)
   const [loadError, setLoadError] = useState(false)
+  const { onDelete, toast } = useDeleteWithUndo(setContracts, {
+    remove: (contract) => deleteContract(contract.id),
+    restore: restoreContract,
+  })
 
   useEffect(() => {
     listActiveContracts().then(setContracts, () => setLoadError(true))
@@ -25,16 +30,24 @@ export function WelcomePage() {
 
   const userId = session.user.id
   return (
+    <>
     <Onboarding
       contracts={contracts}
       onSave={async (input) => {
         const saved = await createContract(userId, input)
         setContracts((prev) => [...(prev ?? []), saved])
       }}
+      onUpdate={async (id, input) => {
+        const saved = await updateContract(id, input)
+        setContracts((prev) => (prev ?? []).map((c) => (c.id === id ? saved : c)))
+      }}
+      onDelete={onDelete}
       onFinish={async () => {
         await markOnboarded(userId)
         navigate('/', { replace: true })
       }}
     />
+    {toast}
+    </>
   )
 }

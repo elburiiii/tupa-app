@@ -17,16 +17,19 @@ const CHOICES: ContractCategory[] = [
 interface OnboardingProps {
   contracts: ContractRow[]
   onSave: (input: ContractInput) => Promise<void>
+  onUpdate: (id: string, input: ContractInput) => Promise<void>
+  onDelete: (contract: ContractRow) => void
   onFinish: () => Promise<void>
 }
 
 /** First-run steps: pick what you have, fill in each one, check the list. */
-export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
+export function Onboarding({ contracts, onSave, onUpdate, onDelete, onFinish }: OnboardingProps) {
   const { t } = useLanguage()
   // Someone who closed the app halfway continues from the list.
   const [step, setStep] = useState<'pick' | 'fill' | 'review'>(contracts.length ? 'review' : 'pick')
   const [picked, setPicked] = useState<ContractCategory[]>([])
   const [index, setIndex] = useState(0)
+  const [editing, setEditing] = useState<ContractRow | null>(null)
   const [direction, setDirection] = useState<1 | -1>(1)
   const [finishing, setFinishing] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -42,6 +45,12 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
     setDirection(1)
     if (index + 1 < picked.length && savedCount < FREE_CONTRACT_LIMIT) setIndex(index + 1)
     else setStep('review')
+  }
+
+  function edit(contract: ContractRow | null) {
+    window.scrollTo(0, 0)
+    setDirection(contract ? 1 : -1)
+    setEditing(contract)
   }
 
   function pickMore() {
@@ -82,7 +91,7 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
         ))}
       </ol>
 
-      <div key={`${step}-${index}`} className="step-in" style={{ '--from': direction } as CSSProperties}>
+      <div key={`${step}-${index}-${editing?.id}`} className="step-in" style={{ '--from': direction } as CSSProperties}>
       {step === 'pick' && (
         <>
           <h1 className="text-2xl font-bold text-ink-950">{t.onboarding.pickTitle}</h1>
@@ -160,11 +169,25 @@ export function Onboarding({ contracts, onSave, onFinish }: OnboardingProps) {
         </>
       )}
 
-      {step === 'review' && (
+      {step === 'review' && editing && (
+        <>
+          <h1 className="mb-6 text-2xl font-bold text-ink-950">{editing.provider_name}</h1>
+          <ContractForm
+            initial={editing}
+            onSave={async (input) => {
+              await onUpdate(editing.id, input)
+              edit(null)
+            }}
+            actions={<button type="button" onClick={() => edit(null)} className={secondaryButtonClass}>{t.form.cancel}</button>}
+          />
+        </>
+      )}
+
+      {step === 'review' && !editing && (
         <>
           <h1 className="text-2xl font-bold text-ink-950">{t.onboarding.reviewTitle}</h1>
           {contracts.length > 0
-            ? <ContractList contracts={contracts} today={todayIso()} />
+            ? <ContractList contracts={contracts} today={todayIso()} onEdit={edit} onDelete={onDelete} />
             : <p className="mt-6 text-ink-500">{t.onboarding.none}</p>}
           {atLimit && <div className="mt-6"><LimitNotice /></div>}
           {failed && <p role="alert" className="mt-6 text-sm text-danger">{t.onboarding.finishError}</p>}

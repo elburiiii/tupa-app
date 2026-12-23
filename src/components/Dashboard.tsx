@@ -25,10 +25,12 @@ interface DashboardProps {
   today: string
   /** Buttons for adding contracts, shown next to the list heading. */
   actions?: ReactNode
+  onEdit: (contract: ContractRow) => void
+  onDelete: (contract: ContractRow) => void
 }
 
 /** The next thing to do, the year ahead, what it all costs, and the list. */
-export function Dashboard({ contracts, today, actions }: DashboardProps) {
+export function Dashboard({ contracts, today, actions, onEdit, onDelete }: DashboardProps) {
   const { t, lang } = useLanguage()
   const [activeId, setActiveId] = useState<string | null>(null)
 
@@ -87,7 +89,7 @@ export function Dashboard({ contracts, today, actions }: DashboardProps) {
         <h2 className="text-xl font-bold text-ink-950">{t.contracts.title}</h2>
         {actions}
       </div>
-      <ContractList contracts={contracts} today={today} onActive={setActiveId} />
+      <ContractList contracts={contracts} today={today} onActive={setActiveId} onEdit={onEdit} onDelete={onDelete} />
     </div>
   )
 }

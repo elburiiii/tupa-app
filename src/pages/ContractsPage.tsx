@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { Dashboard } from '../components/Dashboard'
 import { LimitNotice } from '../components/LimitNotice'
 import { buttonClass, secondaryButtonClass } from '../components/ui'
 import { Skeleton } from '../components/Skeleton'
+import { useDeleteWithUndo } from '../components/useDeleteWithUndo'
 import { useLanguage } from '../i18n/useLanguage'
 import { FREE_CONTRACT_LIMIT } from '../lib/config'
-import { listActiveContracts } from '../lib/contracts'
+import { deleteContract, listActiveContracts, restoreContract } from '../lib/contracts'
 import { todayIso } from '../lib/deadlines'
 import type { ContractRow } from '../lib/types'
 
@@ -15,6 +16,11 @@ export function ContractsPage() {
   const { t } = useLanguage()
   const [contracts, setContracts] = useState<ContractRow[] | null>(null)
   const [loadError, setLoadError] = useState(false)
+  const navigate = useNavigate()
+  const { onDelete, toast } = useDeleteWithUndo(setContracts, {
+    remove: (contract) => deleteContract(contract.id),
+    restore: restoreContract,
+  })
 
   useEffect(() => {
     listActiveContracts().then(setContracts, () => setLoadError(true))
@@ -26,9 +32,12 @@ export function ContractsPage() {
   const atLimit = contracts.length >= FREE_CONTRACT_LIMIT
 
   return (
+    <>
     <Dashboard
       contracts={contracts}
       today={todayIso()}
+      onEdit={(contract) => navigate(`/contracts/${contract.id}`)}
+      onDelete={onDelete}
       actions={atLimit ? <LimitNotice /> : (
         // Phones have "Add" in the bottom menu.
         <div className={contracts.length > 0 ? 'flex gap-2 max-sm:hidden' : 'flex gap-2'}>
@@ -37,5 +46,7 @@ export function ContractsPage() {
         </div>
       )}
     />
+    {toast}
+    </>
   )
 }

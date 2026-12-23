@@ -79,6 +79,7 @@ export const fi: Dictionary = {
     campaignEnd: 'Kampanja päättyy',
     numberFormat: 'Luku, esimerkiksi 4,90',
     optional: 'valinnainen',
+    cancel: 'Peruuta',
     save: 'Tallenna',
     saving: 'Tallennetaan…',
     required: 'Pakollinen',
@@ -130,7 +131,15 @@ export const fi: Dictionary = {
     1: 'Joka kuukausi', 2: '2 kuukauden välein', 3: '3 kuukauden välein',
     4: '4 kuukauden välein', 6: '6 kuukauden välein', 12: 'Kerran vuodessa',
   },
+  undo: {
+    undo: 'Kumoa',
+    deleted: (name: string) => `${name} poistettu`,
+    deleteFailed: 'Poistaminen epäonnistui. Yritä uudelleen.',
+    undoFailed: 'Palautus epäonnistui. Lisää sopimus uudelleen.',
+  },
   contracts: {
+    edit: 'Muokkaa',
+    delete: 'Poista',
     title: 'Sopimuksesi',
     empty: 'Ei vielä sopimuksia.',
     upload: 'Lisää tiedosto',

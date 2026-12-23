@@ -32,3 +32,26 @@ export async function createContract(
   if (error) throw error
   return data as ContractRow
 }
+
+export async function getContract(id: string): Promise<ContractRow> {
+  const { data, error } = await supabase.from('contracts').select('*').eq('id', id).single()
+  if (error) throw error
+  return data as ContractRow
+}
+
+export async function updateContract(id: string, input: ContractInput): Promise<ContractRow> {
+  const { data, error } = await supabase.from('contracts').update(input).eq('id', id).select().single()
+  if (error) throw error
+  return data as ContractRow
+}
+
+export async function deleteContract(id: string): Promise<void> {
+  const { error } = await supabase.from('contracts').delete().eq('id', id)
+  if (error) throw error
+}
+
+/** Undoes a delete by saving the same row again. */
+export async function restoreContract(contract: ContractRow): Promise<void> {
+  const { error } = await supabase.from('contracts').insert(contract)
+  if (error) throw error
+}

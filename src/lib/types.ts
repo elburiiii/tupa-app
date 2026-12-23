@@ -9,8 +9,9 @@ export type ContractCategory = (typeof CATEGORIES)[number]
 export const TERM_TYPES = ['fixed_term', 'open_ended', 'auto_renewing'] as const
 export type TermType = (typeof TERM_TYPES)[number]
 
-export const PRICE_PERIODS = ['month', 'year', 'one_off'] as const
-export type PricePeriod = (typeof PRICE_PERIODS)[number]
+/** Months between bills. */
+export const BILLING_INTERVALS = [1, 2, 3, 4, 6, 12] as const
+export type BillingInterval = (typeof BILLING_INTERVALS)[number]
 
 export const PRICE_TYPES = ['fixed', 'spot', 'variable'] as const
 export type PriceType = (typeof PRICE_TYPES)[number]
@@ -37,9 +38,14 @@ export interface ContractRow {
   price_type: PriceType
   /** Spot-price margin in c/kWh; only for price_type 'spot'. */
   spot_margin_cents_kwh: number | null
-  /** For 'spot': the monthly fee. */
+  /** Amount per bill. For 'spot': the base fee per month. */
   price_amount: number | null
-  price_period: PricePeriod | null
+  /** Price once the campaign ends, same unit as price_amount. */
+  price_after_amount: number | null
+  /** Null = one-off payment. */
+  billing_interval_months: BillingInterval | null
+  /** The day a campaign price or free trial ends. */
+  campaign_end_date: string | null
   term_type: TermType
   end_date: string | null
   notice_period_days: number | null
@@ -47,3 +53,11 @@ export interface ContractRow {
   status: 'active' | 'cancelled' | 'archived'
   created_at: string
 }
+
+/** The fields a user fills in. The database adds the rest. */
+export type ContractInput = Pick<
+  ContractRow,
+  | 'provider_name' | 'category' | 'price_type' | 'spot_margin_cents_kwh' | 'price_amount'
+  | 'price_after_amount' | 'billing_interval_months' | 'campaign_end_date' | 'term_type'
+  | 'end_date' | 'notice_period_days'
+>

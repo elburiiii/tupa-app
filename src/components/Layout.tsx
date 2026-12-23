@@ -1,36 +1,35 @@
-import { NavLink, Outlet } from 'react-router'
+import { useEffect } from 'react'
+import { Link, Outlet, useLocation } from 'react-router'
 import { useLanguage } from '../i18n/useLanguage'
 import { cn } from '../lib/cn'
 import { supabase } from '../lib/supabase'
-import { LanguageSwitch } from './LanguageSwitch'
+import { Header } from './Header'
+import { TabBar } from './TabBar'
 
-function navClass({ isActive }: { isActive: boolean }) {
-  return cn('text-sm font-medium', isActive ? 'text-ink-950' : 'text-ink-500 hover:text-ink-950')
-}
-
-/** Header + page container for signed-in pages. */
-export function Layout() {
+/** Header, page column and, on phones, the bottom menu for signed-in pages. */
+export function Layout({ tabs = false }: { tabs?: boolean }) {
   const { t } = useLanguage()
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
   return (
     <div className="min-h-screen">
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
-          <span className="font-bold text-primary">{t.appName}</span>
-          <nav aria-label={t.nav.main} className="flex gap-4">
-            <NavLink to="/" end className={navClass}>{t.nav.contracts}</NavLink>
-            <NavLink to="/upload" className={navClass}>{t.nav.upload}</NavLink>
-          </nav>
-          <div className="ml-auto flex items-center gap-3">
-            <LanguageSwitch />
-            <button type="button" onClick={() => supabase.auth.signOut()} className="text-sm text-ink-500 hover:text-ink-950">
-              {t.nav.signOut}
-            </button>
-          </div>
-        </div>
-      </header>
-      <main className="mx-auto max-w-6xl px-4 py-8">
+      <Header logo={<Link to="/">{t.appName}</Link>} hasTabBar={tabs}>
+        <button
+          type="button"
+          onClick={() => supabase.auth.signOut()}
+          className="ml-1 min-h-10 whitespace-nowrap text-sm font-medium text-ink-500 hover:text-ink-950"
+        >
+          {t.nav.signOut}
+        </button>
+      </Header>
+      <main className={cn('mx-auto max-w-3xl px-4 pt-6 sm:px-6 sm:pb-20', tabs ? 'pb-36 max-sm:pt-0' : 'pb-20')}>
         <Outlet />
       </main>
+      {tabs && <TabBar />}
     </div>
   )
 }

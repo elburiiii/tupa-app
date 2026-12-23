@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../auth/context'
 import { LimitNotice } from '../components/LimitNotice'
 import { buttonClass, inputClass, labelClass, linkClass } from '../components/ui'
+import { Skeleton } from '../components/Skeleton'
 import { useLanguage } from '../i18n/useLanguage'
 import { MAX_UPLOAD_BYTES } from '../lib/config'
 import { isAtContractLimit } from '../lib/contracts'
@@ -84,12 +85,11 @@ export function UploadPage() {
     }
   }
 
-  if (atLimit === null) return <p className="text-ink-500">{t.loading}</p>
+  if (atLimit === null) return <Skeleton />
 
   return (
-    <section className="mx-auto max-w-3xl">
+    <section>
       <h1 className="text-2xl font-bold text-ink-950">{t.upload.title}</h1>
-      <p className="mt-2 text-sm text-ink-500">{t.upload.intro}</p>
 
       {atLimit ? (
         <div className="mt-6"><LimitNotice /></div>
@@ -107,7 +107,7 @@ export function UploadPage() {
           </label>
           <p className="text-xs text-ink-500">{t.upload.hint}</p>
 
-          {error && <p role="alert" className="text-sm text-red-700">{t.upload[error]}</p>}
+          {error && <p role="alert" className="text-sm text-danger">{t.upload[error]}</p>}
           {duplicateId && (
             <p role="alert" className="text-sm text-ink-700">
               {t.upload.duplicate}{' '}

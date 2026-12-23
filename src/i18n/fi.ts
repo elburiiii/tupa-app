@@ -24,6 +24,7 @@ export const fi: Dictionary = {
     forgotLink: 'Unohditko salasanan?',
     errorSignIn: 'Väärä sähköposti tai salasana, tai sähköpostia ei ole vielä vahvistettu.',
     errorSignUp: 'Tilin luonti epäonnistui. Tarkista tiedot ja yritä uudelleen.',
+    errorExists: 'Tällä sähköpostilla on jo tili. Kirjaudu sisään tai vaihda salasana.',
     errorForgot: 'Linkin lähetys epäonnistui. Tarkista osoite ja yritä uudelleen.',
     newPasswordTitle: 'Valitse uusi salasana',
     newPasswordSubmit: 'Tallenna salasana',
@@ -138,7 +139,7 @@ export const fi: Dictionary = {
     undoFailed: 'Palautus epäonnistui. Lisää sopimus uudelleen.',
   },
   contracts: {
-    edit: 'Muokkaa',
+    edit: (name: string) => `Muokkaa: ${name}`,
     delete: 'Poista',
     title: 'Sopimuksesi',
     empty: 'Ei vielä sopimuksia.',

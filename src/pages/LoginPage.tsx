@@ -8,7 +8,7 @@ import { MIN_PASSWORD_LENGTH } from '../lib/config'
 import { supabase } from '../lib/supabase'
 
 type Mode = 'signUp' | 'signIn' | 'forgot'
-type Message = 'errorSignIn' | 'errorSignUp' | 'errorForgot'
+type Message = 'errorSignIn' | 'errorSignUp' | 'errorExists' | 'errorForgot'
 
 /** Create an account, sign in, or ask for a password reset link. */
 export function LoginPage() {
@@ -23,9 +23,9 @@ export function LoginPage() {
 
   if (session) return <Navigate to="/" replace />
 
-  function switchTo(next: Mode) {
+  function switchTo(next: Mode, message: Message | null = null) {
     setMode(next)
-    setError(null)
+    setError(message)
     setSent(false)
   }
 
@@ -44,6 +44,8 @@ export function LoginPage() {
         options: { emailRedirectTo: window.location.origin },
       })
       if (result.error) setError('errorSignUp')
+      // Supabase sends no email for an address that already has an account; it returns a user without identities.
+      else if (result.data.user?.identities?.length === 0) switchTo('signIn', 'errorExists')
       // No session means the project asks for the email address to be confirmed first.
       else if (!result.data.session) setSent(true)
     } else {

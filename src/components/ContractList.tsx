@@ -75,19 +75,32 @@ export function ContractList({ contracts, today, onActive, onEdit, onDelete }: C
               open ? 'bg-surface shadow-raised' : 'hover:bg-ink-900/4',
             )}
           >
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={`contract-${contract.id}`}
-              onClick={() => setOpenId(open ? null : contract.id)}
-              className="grid w-full grid-cols-[1fr_auto] items-start gap-x-4 rounded-xl py-3.5 text-left text-sm"
-            >
-              <span>
-                <span className="block text-base font-semibold text-ink-950">{contract.provider_name}</span>
-                <span className="block text-ink-500">{priceText(contract, t, lang) ?? t.categories[contract.category]}</span>
-              </span>
-              <span className="pt-0.5 text-right"><When contract={contract} today={today} /></span>
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls={`contract-${contract.id}`}
+                onClick={() => setOpenId(open ? null : contract.id)}
+                className="grid min-w-0 flex-1 grid-cols-[1fr_auto] items-center gap-x-4 rounded-xl py-3.5 text-left text-sm"
+              >
+                <span className="min-w-0">
+                  <span className="block text-base font-semibold text-ink-950">{contract.provider_name}</span>
+                  <span className="block text-ink-500">{priceText(contract, t, lang) ?? t.categories[contract.category]}</span>
+                </span>
+                <span className="text-right"><When contract={contract} today={today} /></span>
+              </button>
+              <button
+                type="button"
+                aria-label={t.contracts.edit(contract.provider_name)}
+                title={t.contracts.edit(contract.provider_name)}
+                onClick={() => onEdit(contract)}
+                className="-mr-3 grid size-11 shrink-0 place-items-center rounded-full text-ink-500 transition hover:bg-ink-900/8 hover:text-ink-950 active:scale-90"
+              >
+                <svg viewBox="0 0 20 20" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-5">
+                  <path d="m3.5 16.5.8-3.4 8.9-8.9a1.8 1.8 0 0 1 2.6 2.6l-8.9 8.9-3.4.8ZM11.8 5.6l2.6 2.6" />
+                </svg>
+              </button>
+            </div>
             <div
               id={`contract-${contract.id}`}
               inert={!open}
@@ -105,10 +118,7 @@ export function ContractList({ contracts, today, onActive, onEdit, onDelete }: C
                   </div>
                 ))}
               </dl>
-              <div className="flex gap-5 pb-2 text-sm font-semibold">
-                <button type="button" onClick={() => onEdit(contract)} className="min-h-11 text-accent underline-offset-4 hover:underline">
-                  {t.contracts.edit}
-                </button>
+              <div className="pb-2 text-sm font-semibold">
                 <button type="button" onClick={() => onDelete(contract)} className="min-h-11 text-danger underline-offset-4 hover:underline">
                   {t.contracts.delete}
                 </button>

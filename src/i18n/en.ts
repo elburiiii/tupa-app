@@ -25,6 +25,7 @@ export const en = {
     forgotLink: 'Forgot your password?',
     errorSignIn: 'Wrong email or password, or the email is not confirmed yet.',
     errorSignUp: 'Could not create the account. Check the details and try again.',
+    errorExists: 'This email already has an account. Sign in, or reset your password.',
     errorForgot: 'Could not send the link. Check the address and try again.',
     newPasswordTitle: 'Choose a new password',
     newPasswordSubmit: 'Save password',
@@ -139,7 +140,7 @@ export const en = {
     undoFailed: 'Could not bring the contract back. Add it again.',
   },
   contracts: {
-    edit: 'Edit',
+    edit: (name: string) => `Edit ${name}`,
     delete: 'Delete',
     title: 'Your contracts',
     empty: 'No contracts yet.',

@@ -46,6 +46,8 @@ export const en = {
     termType: 'Contract type',
     endDate: 'End date',
     endDateHint: 'For auto-renewing contracts: the end of the current period.',
+    priceAfter: 'Price after end date (€)',
+    priceAfterHint: 'If a campaign or free trial ends, the price that follows. Same period as above.',
     noticePeriod: 'Notice period (days)',
     save: 'Save contract',
     saving: 'Saving…',
@@ -86,6 +88,14 @@ export const en = {
     overdue: 'Passed',
     cancelAnytime: (days: number | null) =>
       days == null ? 'Cancel anytime' : `Cancel anytime, ${days} days’ notice`,
+  },
+  dashboard: {
+    actSoon: 'To act on within 30 days',
+    monthly: 'Monthly cost',
+    extra: 'Extra per year if you do nothing',
+    spotNote: 'Spot energy not included',
+    then: (price: string) => `→ then ${price}`,
+    example: 'Example data. None of these are real contracts.',
   },
   limit: {
     title: 'Free plan limit reached',

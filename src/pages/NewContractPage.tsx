@@ -20,6 +20,7 @@ interface FormState {
   category: ContractCategory
   priceType: PriceType
   priceAmount: string
+  priceAfter: string
   pricePeriod: PricePeriod
   spotMargin: string
   termType: TermType
@@ -50,6 +51,7 @@ export function NewContractPage() {
     category: 'electricity',
     priceType: 'fixed',
     priceAmount: '',
+    priceAfter: '',
     pricePeriod: 'month',
     spotMargin: '',
     termType: 'fixed_term',
@@ -94,6 +96,7 @@ export function NewContractPage() {
       price_type: form.priceType,
       spot_margin_cents_kwh: isSpot ? parseDecimal(form.spotMargin) : null,
       price_amount: priceAmount,
+      price_after_amount: isSpot ? null : parseDecimal(form.priceAfter),
       price_period: priceAmount == null ? null : isSpot ? 'month' : form.pricePeriod,
       term_type: form.termType,
       end_date: form.endDate || null,
@@ -187,6 +190,17 @@ export function NewContractPage() {
             <select value={form.pricePeriod} onChange={(e) => update('pricePeriod', e.target.value as PricePeriod)} className={inputClass}>
               {PRICE_PERIODS.map((p) => <option key={p} value={p}>{t.pricePeriods[p]}</option>)}
             </select>
+          </label>
+          <label className={`${labelClass} sm:col-span-2`}>
+            {t.form.priceAfter}
+            <input
+              inputMode="decimal"
+              pattern={DECIMAL_PATTERN}
+              value={form.priceAfter}
+              onChange={(e) => update('priceAfter', e.target.value)}
+              className={inputClass}
+            />
+            <span className="mt-1 block text-xs font-normal text-ink-500">{t.form.priceAfterHint}</span>
           </label>
         </>
       )}

@@ -45,6 +45,8 @@ export const fi: Dictionary = {
     termType: 'Sopimustyyppi',
     endDate: 'Päättymispäivä',
     endDateHint: 'Jatkuvissa sopimuksissa: kuluvan jakson päättymispäivä.',
+    priceAfter: 'Hinta päättymisen jälkeen (€)',
+    priceAfterHint: 'Kun kampanja tai ilmainen kokeilu päättyy: uusi hinta, samalta jaksolta kuin yllä.',
     noticePeriod: 'Irtisanomisaika (päivää)',
     save: 'Tallenna sopimus',
     saving: 'Tallennetaan…',
@@ -85,6 +87,14 @@ export const fi: Dictionary = {
     overdue: 'Mennyt',
     cancelAnytime: (days: number | null) =>
       days == null ? 'Irtisanottavissa milloin vain' : `Irtisanottavissa milloin vain, irtisanomisaika ${days} pv`,
+  },
+  dashboard: {
+    actSoon: 'Hoidettava 30 päivän sisällä',
+    monthly: 'Kuukausikulut',
+    extra: 'Lisähinta vuodessa, jos et tee mitään',
+    spotNote: 'Ei sisällä pörssisähkön energiaa',
+    then: (price: string) => `→ sen jälkeen ${price}`,
+    example: 'Esimerkkitietoja. Nämä eivät ole oikeita sopimuksia.',
   },
   limit: {
     title: 'Ilmaisversion raja täynnä',

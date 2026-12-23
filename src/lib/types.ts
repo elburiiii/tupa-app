@@ -39,6 +39,8 @@ export interface ContractRow {
   spot_margin_cents_kwh: number | null
   /** For 'spot': the monthly fee. */
   price_amount: number | null
+  /** Price after end_date, same period as price_amount. */
+  price_after_amount: number | null
   price_period: PricePeriod | null
   term_type: TermType
   end_date: string | null

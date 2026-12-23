@@ -4,6 +4,15 @@ Finnish household contract tracker (`app.tupa.fi`). React + TypeScript + Vite + 
 
 v1 scope so far: magic-link sign-in, document upload, manual contract entry, contract list sorted by next deadline. AI extraction and reminder emails come later.
 
+## Preview without a database
+
+```bash
+npm install
+npm run dev             # then open http://localhost:5173/demo.html
+```
+
+`demo.html` shows the dashboard with made-up contracts. No Docker or Supabase needed.
+
 ## Local setup
 
 Requirements: Node 22+, Docker (for local Supabase), [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started).
